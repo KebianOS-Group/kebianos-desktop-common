@@ -1,4 +1,3 @@
-
 name: Debian 13 Build
 
 on:
@@ -36,7 +35,9 @@ jobs:
             fakeroot \
             git \
             cmake \
-            pkg-config
+            pkg-config \
+            curl \
+            jq
 
       # Información del entorno
       - name: Información del sistema
@@ -76,3 +77,33 @@ jobs:
           path: artifacts/*.deb
           if-no-files-found: error
           retention-days: 30
+
+      - name: Avisar a Discord
+        if: always()
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WORKFLOW_WEBHOOK }}
+          STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "DISCORD_WORKFLOW_WEBHOOK no está configurado; se omite aviso"
+            exit 0
+          fi
+          if [ "$STATUS" = "success" ]; then
+            COLOR=3066993; ICON="✅"
+          else
+            COLOR=15158332; ICON="❌"
+          fi
+          jq -n \
+            --arg title "$ICON $GITHUB_WORKFLOW" \
+            --arg repo "$GITHUB_REPOSITORY" \
+            --arg branch "$GITHUB_REF_NAME" \
+            --arg actor "$GITHUB_ACTOR" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --argjson color "$COLOR" \
+            '{embeds: [{title: $title, url: $url, color: $color, fields: [
+              {name: "Repo", value: $repo, inline: true},
+              {name: "Rama", value: $branch, inline: true},
+              {name: "Por", value: $actor, inline: true}
+            ]}]}' \
+          | curl --fail --silent --show-error -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
