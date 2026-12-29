@@ -1,27 +1,31 @@
 # kebianos-desktop-common
-Paquete que instala todo el escritorio de KDE con algunas apps extras para la distribucion Kebian OS
 
-## COMPILAR E INSTALAR
-Solo use `make build` si solo desea compilar y use `make install` si desea instalar el paquete en su maquina. 
+`kebianos-desktop-common` es un metapaquete Debian para instalar el entorno de escritorio de KebianOS basado en **KDE Plasma**. No contiene el escritorio: declara dependencias para que APT instale Plasma, sus componentes y una selección de aplicaciones.
 
+## Qué instala
 
-## PAQUETES CONTENIDOS
-- `plasma-desktop` *y selecionados algunos recomendados* 
-- `kde-baseapps`
-- `plasma-workspace`
-- `udisks2`
-- `upower`
-- `kwin-x11`
-- `xserver-xorg`
-- `plasma-discover-backend-flatpak`
-- `transmission-gtk`
-- `simple-scan`
-- *Fuentes extra*
-- `firefox` *La vercion de su repositorio para optener la ultima vercion (Se espera tener para la vercion 2026.12.15+kebianos0.0.2-1)*
+Según `debian/control`, el metapaquete reúne:
 
-## COMO CONTRIBUIR
-Si es de su agrado contribuir con el desarrollo de nuestras herramientas o nuestra distribucion, puede hacerlo arreglando bugs, dando propuestas (o incluso desarrollar sus propias propuestas y presentarlas al equipo de Kebian OS). Apreciamos mucho la ayuda que dese darnos en nuestro desarrollo.
+- Plasma, KDE Standard, Dolphin y herramientas y ajustes de KDE.
+- Discover con integración Flatpak, KDE Connect y portales de escritorio.
+- Gestión de red, audio, energía, pantallas, discos, firewall y bóvedas de Plasma.
+- Fuentes, temas y componentes de accesibilidad/idiomas seleccionados.
+- Aplicaciones de uso diario, entre ellas VLC, Metrolist, Transmission, simple-scan y utilidades de discos.
+- Servicios y componentes de inicio como SDDM y `systemd-timesyncd`.
 
+La lista exacta de dependencias del paquete está en [`debian/control`](debian/control); APT resolverá qué versiones son compatibles con la suite configurada. El paquete está pensado para KebianOS sobre Debian 13 y puede no funcionar igual en otras distribuciones.
 
-## *! ADVERTENCIA !*
-ESTE PAQUETE SE CREO PENSANDO EN DEBIAN 13, POR LO TANTO NO ES SEGURO QUE FUNCIONE EN OTRAS DISTRIBUCIONES (DEBIDO A QUE EN UBUNTU/DERIVADAS LOS PAQUETES PUEDEN NO LLAMARSE IGUAL O PUEDEN TENER INCOMPATIBILIDADES ENTRE SI) ASI QUE SI DESEA INSTALARLO EN UNA DISTRO QUE NO SEA DEBIAN 13 QUEDARA BAJO SU RESPONSABILIDAD.
+## Compilar y probar
+
+Con `build-essential`, `devscripts` y `debhelper` instalados:
+
+```sh
+make build
+make simulated
+```
+
+`make build` crea el `.deb`. `make simulated` muestra qué instalaría APT sin aplicar los cambios. Para instalar el paquete localmente, revisa primero la simulación y luego ejecuta `make install` (requiere `sudo` y modifica el sistema).
+
+## Contribuir
+
+Los cambios en la selección de aplicaciones deben reflejarse tanto en `debian/control` como en esta documentación. Comprueba una instalación en una máquina virtual antes de proponer una actualización del metapaquete.
