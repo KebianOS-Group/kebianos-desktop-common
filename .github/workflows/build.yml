@@ -37,7 +37,8 @@ jobs:
             cmake \
             pkg-config \
             curl \
-            jq
+            jq \
+            make
 
       # Información del entorno
       - name: Información del sistema
@@ -49,7 +50,7 @@ jobs:
       # Compilar el paquete
       - name: Compilar paquete
         run: |
-          make build
+          make deb
 
       # Recopilar los paquetes DEB
       - name: Recopilar paquetes
