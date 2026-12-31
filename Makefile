@@ -1,5 +1,5 @@
 all:
 	echo "kebianos-desktop-common"
 deb:
-	dpkg-buildpackage --no-sign
+	debuild -us -uc -b
 .PHONY: all deb

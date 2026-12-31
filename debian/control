@@ -7,8 +7,6 @@ Build-Depends:
  debhelper-compat (= 13),
 Standards-Version: 4.7.2
 Homepage: <insert the upstream URL, if relevant>
-#Vcs-Browser: https://salsa.debian.org/debian/kebianos-desktop-common
-#Vcs-Git: https://salsa.debian.org/debian/kebianos-desktop-common.git
 
 Package: kebianos-desktop-common
 Architecture: any
@@ -68,4 +66,4 @@ Recommends: vlc,
  metrolist,
  gdebi
 Description: Entorno de escritorio de KDE para KebianOS
- Meta paquete de entorno de escritorio de KDE para KebianOS
+ metapackage de entorno de escritorio de KDE para KebianOS
